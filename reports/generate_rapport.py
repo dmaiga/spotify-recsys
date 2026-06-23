@@ -100,7 +100,7 @@ def build():
     pdf.set_font("Helvetica", "", 12)
     pdf.set_text_color(0, 0, 0)
     infos = [
-        ("Étudiant", "Mdmaiga"),
+        ("Étudiant", "Mahamane Daouda Maiga"),
         ("Promotion", "M2 Data Science  -  2025/2026"),
         ("Dataset", "Million Playlist Dataset (MPD)  -  50 slices"),
         ("Date", "23 juin 2026"),
