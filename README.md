@@ -316,7 +316,7 @@ python reports/generate_rapport.py
 ## Auteur
 
 **Mahamane Daouda Maiga**  
-Assistant Data & Informatique — Antarès SARL, Bamako, Mali  
+Bamako, Mali  
 M2 Data Science — 2025/2026
 
 [![GitHub](https://img.shields.io/badge/GitHub-dmaiga-181717?logo=github)](https://github.com/dmaiga)
