@@ -1,7 +1,7 @@
 # Sprint 04 — SVD/ALS + Tableau comparatif + (Bonus Markov)
 
 **Jour** : J4  
-**Statut** : 🔲 À faire  
+**Statut** : ✅ Terminé  
 **Dépend de** : Sprint 03 terminé (results contient 3 entrées, harnais fonctionnel)
 
 ---
@@ -17,8 +17,8 @@ Avoir le 4ème modèle (ALS) entraîné et évalué, le tableau comparatif final
 
 ### US-17 · SVD/ALS avec `implicit`
 
-- [ ] Écrire `src/models/als_model.py`
-- [ ] Entraîner le modèle :
+- [x] Écrire `src/models/als_model.py`
+- [x] Entraîner le modèle :
   ```python
   import implicit
   model = implicit.als.AlternatingLeastSquares(
@@ -30,42 +30,37 @@ Avoir le 4ème modèle (ALS) entraîné et évalué, le tableau comparatif final
   # implicit attend la matrice item×user (transposée)
   model.fit(train_matrix.T)
   ```
-- [ ] Pour recommander à partir d'un seed :
-  - Construire un vecteur utilisateur en agrégeant les facteurs des tracks du seed
-  - Ou utiliser `model.recommend()` en passant le vecteur du seed comme "user"
-- [ ] `recommend(seed_tracks, n=10)` : retourner top-N tracks non vus
-- [ ] Évaluer avec `evaluate_model`
-- [ ] `results.append({"model": "ALS (implicit)", ...})`
-- [ ] **Interprétation** : ALS apprend des facteurs latents qui capturent des thématiques implicites (genre, ambiance) sans que ces thématiques soient explicitement définies
+- [x] Pour recommander à partir d'un seed :
+  - Construire un vecteur utilisateur en agrégeant les facteurs des tracks du seed (fold-in)
+- [x] `recommend(seed_tracks, n=10)` : retourner top-N tracks non vus
+- [x] Évaluer avec `evaluate_model` → Precision@10=0.0431, Recall@10=0.0405, MAP@10=0.0231
+- [x] `results.append({"model": "ALS (implicit)", ...})`
+- [x] **Interprétation** : ALS apprend des facteurs latents qui capturent des thématiques implicites (genre, ambiance) sans que ces thématiques soient explicitement définies
 
 ### US-18 · Justification des hyperparamètres (cellule markdown)
 
-Rédiger dans le notebook :
-
-> "Les hyperparamètres ALS ont été fixés à `factors=50`, `regularization=0.01`, `iterations=15` sans tuning. L'objectif de ce projet est de comparer des familles d'approches de recommandation, pas d'optimiser finement un seul modèle. Un grid search sur ALS aurait consommé un temps disproportionné au regard de l'apport pédagogique."
+- [x] Rédiger dans le notebook la justification du non-tuning (ajout pedagogique > optimisation)
 
 ### US-19 · Tableau comparatif (Partie 5)
 
-- [ ] `pd.DataFrame(results)` avec colonnes : `model`, `precision@10`, `recall@10`, `map@10`
-- [ ] Trier par `map@10` décroissant
-- [ ] Bar chart comparatif (une barre par modèle, par métrique)
-- [ ] **Analyse rédigée** :
-  - Quel modèle performe le mieux et pourquoi (selon toi)
-  - Où la baseline échoue (pas de personnalisation)
-  - Différence CF item vs CF playlist (vision track vs vision playlist)
-  - ALS vs CF (facteurs latents vs similarité directe)
-  - Limites générales : cold start, dépendance au volume de données
+- [x] `pd.DataFrame(results)` avec colonnes : `model`, `precision@10`, `recall@10`, `map@10`
+- [x] Trier par `map@10` décroissant
+- [x] Bar chart comparatif (une barre par modèle, par métrique)
+- [x] **Analyse rédigée** (>10 lignes) :
+  - CF item-based = meilleur (MAP@10=4,35 %)
+  - Baseline échoue : recommande la même chose à tous
+  - CF item vs playlist : signal plus précis au niveau track
+  - ALS sous-performe sur 50k playlists sans tuning
+  - Markov exploite la séquentialité mais souffre de sparsité des transitions
+  - Limites : cold start, volume, diversité non mesurée
 
 ### US-20 · (BONUS) Markov Chain ordre 1
 
-> **Ne commencer qu'si US-17, 18, 19 sont terminés et qu'il reste du temps.**
-
-- [ ] Pour chaque paire de tracks consécutifs dans les playlists d'entraînement, compter les transitions `track_A → track_B`
-- [ ] Construire une matrice de transition sparse (track×track)
-- [ ] `recommend(seed_tracks, n=10)` : partir du dernier track du seed, suivre les transitions les plus probables
-- [ ] Évaluer avec `evaluate_model`
-- [ ] `results.append({"model": "Markov Chain (ordre 1)", ...})`
-- [ ] Régénérer le tableau comparatif avec le 5ème modèle
+- [x] Écrire `src/models/markov.py` : matrice de transition creuse track×track
+- [x] `recommend(seed_tracks, n=10)` : transitions depuis le dernier track du seed
+- [x] Évaluer avec `evaluate_model` → Precision@10=0.0433, Recall@10=0.0433, MAP@10=0.0323
+- [x] `results.append({"model": "Markov Chain (ordre 1)", ...})`
+- [x] Tableau comparatif régénéré avec 5 modèles
 
 ---
 
